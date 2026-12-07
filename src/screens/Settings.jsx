@@ -12,7 +12,9 @@ import { getRestNotificationPermission, requestRestNotificationPermission } from
 import { openAppSettings } from '../lib/appSettings'
 import { otaUpdater } from '../lib/otaUpdate'
 
-const feedbackEmail = 'support@mamkkeot.com'
+import { announcements } from '../data/announcements'
+
+const feedbackEmail = 'steadysets@mamkkeot.com'
 
 function Field({ label, hint, children }) {
   return (
@@ -275,6 +277,11 @@ export default function Settings() {
         )}
       </div>
 
+      <div className="bg-zinc-900 rounded-2xl p-4 mb-4">
+        <h2 className="text-zinc-300 font-medium mb-3">{t("Announcements")}</h2>
+        <p className="text-zinc-400 text-xs mb-3">{t(announcements[0].title)}</p>
+        <Link to="/settings/news" state={{ fromSettings: true }} className="block w-full rounded-xl bg-zinc-800 py-2.5 text-center text-sm text-zinc-200">{t("View announcements")}</Link>
+      </div>
       <div className="bg-zinc-900 rounded-2xl p-4 mb-4">
         <h2 className="text-zinc-300 font-medium mb-3">{t("App updates")}</h2>
         {isAndroid ? <p className="text-zinc-400 text-xs">{t("Install new versions through Google Play. Your workouts stay on this device.")}</p> : <>

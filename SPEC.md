@@ -2,6 +2,8 @@
 
 > 마지막 업데이트: 2026-12-07
 
+> 2026-12-07 공지사항 배포: GitHub 변경 내역에서 피드백 추가, Android 운동 기록 뒤로 가기 수정, 기본 운동 4종 추가를 공지했다. 앱 지원 주소 steadysets@mamkkeot.com은 Cloudflare에서 기존 지원 수신함으로 전달된다. Google Play 앱 연락처와 두 공개 개인정보 페이지를 갱신했다. iOS OTA 번들 d90e4217d618f9a3c8e9d70ba63241a77b0f1e0fca0d8685cad54e4e99bd4c5f의 공개 서명을 검증했고 Android 1.0.8(9)은 전체 대상 국가 100% 출시로 심사 제출했다.
+
 > 2026-12-07: 설정에 이메일로 의견을 보내는 경로를 추가했다.
 
 > 2026-12-07 배포: iOS runtime `ios-326d6b3c3dd1fbb3`에 피드백 업데이트 `93e2aa8c966f485b4617f3c4ed015f1a6db2316ebbee1e27bdb1cf74c4aebb1b`를 게시했다. 기존 앱은 저장소 이름 변경 전의 `/Workout/ota/`를 조회한다. 현재 프로젝트 Pages와 별도로 `choongchoongee-star/choongchoongee-star.github.io` 저장소 main의 `Workout/` 디렉터리에서 이 호환 경로를 제공한다. 이후 OTA는 두 위치의 해당 runtime에 새 ZIP과 latest.json을 함께 게시하고 기존 앱 주소에서 해시·서명을 검증한다. 개인정보처리방침 변경도 두 위치에 반영한다. Android 1.0.7(8)과 Google Play 정책 URL `https://choongchoongee-star.github.io/steady-sets/privacy/`를 기존 대상 국가 전체 100% 출시로 심사 제출했다.
@@ -93,7 +95,7 @@ mode !== 'capacitor' && VitePWA({
 
 ### 배포 (중요)
 #### Android 개발·출시 준비 (2026-09-16)
-- `@capacitor/android` 8.5.1, `android/` Gradle 프로젝트. applicationId는 `com.choongchoongeestar.workout`, versionName 1.0.2/versionCode 3, min SDK 24, compile/target SDK 36. Android 버전 번호는 iOS와 독립적이다.
+- `@capacitor/android` 8.5.1, `android/` Gradle 프로젝트. applicationId는 `com.choongchoongeestar.workout`, versionName 1.0.8/versionCode 9, min SDK 24, compile/target SDK 36. Android 버전 번호는 iOS와 독립적이다.
 - `npm run android:sync` 후 Android Studio에서 실행한다. CLI 빌드는 JDK 21과 Android SDK 36 환경에서 `android/gradlew.bat -p android assembleDebug`를 사용한다. 릴리스 AAB는 별도 업로드 키·서명 설정 후 Android Studio의 Generate Signed Bundle로 생성한다. 키·local.properties·빌드 산출물은 Git에 넣지 않는다.
 - CLI 릴리스 서명은 `WORKOUT_UPLOAD_STORE_FILE`(키 파일 절대 경로), `WORKOUT_UPLOAD_STORE_PASSWORD`, `WORKOUT_UPLOAD_KEY_ALIAS`, `WORKOUT_UPLOAD_KEY_PASSWORD` 환경 변수로 설정한다. 일부만 설정하면 빌드를 중단한다. 제출용 명령은 `android/gradlew.bat -p android bundleRelease -PrequireUploadSigning`이며 키 미설정 시 실패한다. 키 없이 `bundleRelease`로 만든 `android/app/build/outputs/bundle/release/app-release.aab`는 구조 검증용 미서명 파일로 Play 제출에 사용할 수 없다. 업로드 키와 Windows DPAPI 암호 파일은 Git 제외 `.android-signing/`에 생성했다. `scripts/android-release.ps1`은 키 덮어쓰기를 거부하고 서명된 AAB/APK 생성·AAB 서명 검증·공개 인증서 내보내기를 수행한다. 키와 복호화한 암호의 다른 기기/암호 관리자 백업은 소유자 작업으로 남는다.
 - 앱 설정 열기와 OS 앱별 언어 조회는 Android `AppSettingsPlugin`으로 구현한다. en/ko locale-config를 등록한다. 기존 React 화면·기기 저장·캐시 파일 공유 백업을 재사용한다. Android 자동 클라우드 백업·기기 이전은 제외하고 사용자 요청 파일 내보내기를 사용한다.
@@ -294,6 +296,7 @@ Workout/
 | `/weight` | Weight | 무게 탭 (2026-06-28 신설) |
 | `/library` | Library | |
 | `/settings` | Settings | |
+| `/settings/news` | Announcements | 앱 변경 사항을 날짜순으로 펼쳐 읽는 한영 공지 목록 |
 | `/privacy` | Privacy Policy | Settings에서 진입하는 앱 내 영문 개인정보처리방침 |
 | `*` | → `/session` 리다이렉트 | |
 
@@ -479,8 +482,9 @@ Workout/
 │ 의견 보내기 · 이메일로 의견 보내기       │
 └──────────────────────────────────────┘
 ```
-- 영문 UI 섹션: `Preferences`, `Backup / Restore`, `App updates`, `Feedback`, `Privacy`. 계정·로그아웃 UI는 없다.
-- 의견 보내기에서 지원 주소 `support@mamkkeot.com`을 선택해 복사하거나 이메일 작성 링크를 누를 수 있다. 링크는 앱 언어에 맞는 제목과 수신자만 채우며, 사용자가 메일 앱에서 내용을 작성하고 전송한다.
+- 영문 UI 섹션: `Preferences`, `Backup / Restore`, `Announcements`, `App updates`, `Feedback`, `Privacy`. 계정·로그아웃 UI는 없다.
+- 공지사항 카드는 최신 글 제목과 보기 버튼을 표시한다. 목록은 최신 글이 열린 상태로 시작한다. GitHub에서 확인한 사용자 대상 변경을 src/data/announcements.js에 최신순으로 추가하고 한국어 번역을 함께 배포한다. 오프라인에서도 읽을 수 있다.
+- 의견 보내기에서 지원 주소 `steadysets@mamkkeot.com`을 선택해 복사하거나 이메일 작성 링크를 누를 수 있다. 링크는 앱 언어에 맞는 제목과 수신자만 채우며, 사용자가 메일 앱에서 내용을 작성하고 전송한다.
 - `Weight unit`에서 kg/lbs를 선택하고 `Save preferences`로 휴식 시간과 함께 저장한다. 기기 설정 키는 `wl_weight_unit`, 기본값은 kg다. Workout 입력·History 상세·Progress 기록의 무게 표기에 적용하며, 본 문서의 kg 표기 예시는 기본 설정 기준이다. kg 증감은 2.5, lbs 증감은 5다. 기존 기록과 새 입력의 내부 저장 및 Markdown 백업은 kg를 유지하고 1 lb = 0.45359237 kg로 변환한다. 표시만 소수 둘째 자리까지 반올림하며 단위 설정 변경은 기록 데이터를 수정하지 않는다. 거리·속도 및 칼로리 계산 체중은 기존 단위를 유지한다. 변환은 `src/lib/weightUnits.js`, 변환·설정 저장 테스트는 `src/lib/weightUnits.test.mjs`에 정의한다.
 - Preferences에는 `Rest timer alerts` 권한 상태를 `Enabled/Disabled`로 표시한다. 허용/거부 상태 배지는 최소 44px 버튼으로, 누르면 앱 밖의 기기 설정을 연다. 최초 상태에서는 `Enable alerts`로 권한을 요청하며 확인 중/앱 전용/권한 미결정/조회 불가 상태 배지는 비활성이다. 거부 상태의 별도 `Open device settings` 버튼도 같은 동작을 한다. AppSettings.open({ notifications: true })는 iOS 16 이상에서 UIApplication.openNotificationSettingsURLString으로 Steady Sets 알림 설정을 직접 연다. 이전 iOS와 notifications 옵션 없는 호출은 일반 앱 설정을 연다. 기존 설치 바이너리는 옵션을 무시하고 일반 앱 설정을 여는 하위 호환 경로를 유지하며 Android도 기존 일반 앱 설정 경로를 유지한다. 실패하면 수동 경로를 표시한다. 앱으로 돌아오면 권한 상태를 다시 확인한다. 알림 설정 직접 이동은 변경된 Swift 코드가 포함된 신규 iOS 빌드가 필요하다.
 - 내보내기: `buildMarkdown(sessions, exercises)` → `workout-YYYY-MM-DD.md`. iOS는 Cache에 파일을 만든 뒤 네이티브 Share sheet를 열고, 웹은 Blob으로 다운로드한다. 사람이 읽는 영문 보고서와 손실 없는 복원을 위한 `workout-backup:v1` JSON 메타데이터를 같은 파일에 넣는다.

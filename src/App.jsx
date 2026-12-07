@@ -7,6 +7,7 @@ import SessionDetail from './screens/SessionDetail'
 import Weight from './screens/Weight'
 import Library from './screens/Library'
 import Settings from './screens/Settings'
+import Announcements from './screens/Announcements'
 import Privacy from './screens/Privacy'
 
 function AppRoutes() {
@@ -21,6 +22,7 @@ function AppRoutes() {
           <Route path="/weight" element={<Weight />} />
           <Route path="/library" element={<Library />} />
           <Route path="/settings" element={<Settings />} />
+          <Route path="/settings/news" element={<Announcements />} />
           <Route path="/privacy" element={<Privacy />} />
           <Route path="*" element={<Navigate to="/session" replace />} />
         </Routes>

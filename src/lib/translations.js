@@ -1,5 +1,12 @@
 // English keys are presentation text only; persisted values remain unchanged.
 export const ko = {
+  'Announcements': '공지사항', 'View announcements': '공지사항 보기', 'Back to settings': '설정으로 돌아가기',
+  'Email feedback is now available': '의견 보내기 기능이 추가되었습니다.',
+  'You can now report a problem or suggest an improvement by email from Settings.': '이제 설정에서 불편한 점이나 개선 아이디어를 이메일로 보낼 수 있습니다.',
+  'Back navigation in exercise history has been fixed on Android': 'Android에서 운동별 기록의 뒤로 가기를 수정했습니다.',
+  'Opening a workout from exercise history and pressing Back now returns you to that exercise’s history.': '운동별 기록에서 운동 상세 화면을 열고 뒤로 가면 보고 있던 운동의 기록으로 돌아갑니다.',
+  'Four exercises have been added to the library': '기본 운동 목록에 네 가지 운동이 추가되었습니다.',
+  'You can now log inverted rows, high pulls, hip thrusts, and single-leg deadlifts from the exercise library.': '운동 목록에서 인버티드 로우, 하이 풀, 힙 쓰러스트, 싱글 레그 데드리프트를 선택할 수 있습니다.',
   'Yes': '예', 'No': '아니오',
   'Delete {name}': '{name} 삭제',
   'Deleting this exercise will remove it from your library and exercise progress. Past workout entries will lose their exercise name. This cannot be undone. Continue?': '이 운동을 삭제하면 운동 목록과 운동별 기록에서 제거되고, 관련된 모든 과거 운동 기록에서 운동 이름이 사라집니다. 되돌릴 수 없습니다. 삭제하시겠습니까?',
