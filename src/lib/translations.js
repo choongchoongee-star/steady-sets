@@ -113,6 +113,8 @@ export const ko = {
   'Could not check for updates. You can keep using the app offline.': '업데이트를 확인하지 못했습니다. 오프라인으로 계속 사용할 수 있습니다.',
   'Updates are available in the iPhone app.': '업데이트는 iPhone 앱에서 사용할 수 있습니다.',
   'Privacy': '개인정보', 'Privacy Policy': '개인정보처리방침',
+  'Feedback': '의견 보내기', 'Report a problem or suggest an improvement.': '불편한 점이나 개선 아이디어를 알려주세요.',
+  'Steady Sets feedback': 'Steady Sets 사용자 의견', 'Send feedback by email': '이메일로 의견 보내기',
   'Workout data stays on this device and is not sent to the developer.': '운동 기록은 이 기기에 저장되며 개발자에게 전송되지 않습니다.',
   'Effective September 7, 2026': '시행일: 2026년 9월 7일', 'Data collection': '정보 수집',
   'Your workout records are not sent to the developer. The app has no user accounts, analytics, advertising, or tracking.': '운동 기록은 개발자에게 전송되지 않습니다. 이 앱은 사용자 계정, 사용 분석, 광고 또는 추적 기능을 사용하지 않습니다.',

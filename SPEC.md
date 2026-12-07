@@ -1,6 +1,8 @@
 # Steady Sets — 기획서 (재구성용 마스터 스펙)
 
-> 마지막 업데이트: 2026-11-26
+> 마지막 업데이트: 2026-12-07
+
+> 2026-12-07: 설정에 이메일로 의견을 보내는 경로를 추가했다.
 
 > 2026-11-26: 운동별 기록의 Android 뒤로 가기 수정이 포함된 1.0.6(7)을 Google Play 프로덕션 심사에 제출했다. 기존 대상 국가 전체에 100% 출시하며 승인 후 자동 게시한다.
 
@@ -472,9 +474,11 @@ Workout/
 │ │ [ 운동 기록 내보내기 (.md) ]       │  │
 │ └──────────────────────────────────┘  │
 │  (상태 메시지: 저장 완료 ✓ 등)          │
+│ 의견 보내기 · 이메일로 의견 보내기       │
 └──────────────────────────────────────┘
 ```
-- 영문 UI 섹션: `Preferences`, `Backup / Restore`, `App updates`, `Privacy`. 계정·로그아웃 UI는 없다.
+- 영문 UI 섹션: `Preferences`, `Backup / Restore`, `App updates`, `Feedback`, `Privacy`. 계정·로그아웃 UI는 없다.
+- 의견 보내기에서 지원 주소 `support@mamkkeot.com`을 선택해 복사하거나 이메일 작성 링크를 누를 수 있다. 링크는 앱 언어에 맞는 제목과 수신자만 채우며, 사용자가 메일 앱에서 내용을 작성하고 전송한다.
 - `Weight unit`에서 kg/lbs를 선택하고 `Save preferences`로 휴식 시간과 함께 저장한다. 기기 설정 키는 `wl_weight_unit`, 기본값은 kg다. Workout 입력·History 상세·Progress 기록의 무게 표기에 적용하며, 본 문서의 kg 표기 예시는 기본 설정 기준이다. kg 증감은 2.5, lbs 증감은 5다. 기존 기록과 새 입력의 내부 저장 및 Markdown 백업은 kg를 유지하고 1 lb = 0.45359237 kg로 변환한다. 표시만 소수 둘째 자리까지 반올림하며 단위 설정 변경은 기록 데이터를 수정하지 않는다. 거리·속도 및 칼로리 계산 체중은 기존 단위를 유지한다. 변환은 `src/lib/weightUnits.js`, 변환·설정 저장 테스트는 `src/lib/weightUnits.test.mjs`에 정의한다.
 - Preferences에는 `Rest timer alerts` 권한 상태를 `Enabled/Disabled`로 표시한다. 허용/거부 상태 배지는 최소 44px 버튼으로, 누르면 앱 밖의 기기 설정을 연다. 최초 상태에서는 `Enable alerts`로 권한을 요청하며 확인 중/앱 전용/권한 미결정/조회 불가 상태 배지는 비활성이다. 거부 상태의 별도 `Open device settings` 버튼도 같은 동작을 한다. AppSettings.open({ notifications: true })는 iOS 16 이상에서 UIApplication.openNotificationSettingsURLString으로 Steady Sets 알림 설정을 직접 연다. 이전 iOS와 notifications 옵션 없는 호출은 일반 앱 설정을 연다. 기존 설치 바이너리는 옵션을 무시하고 일반 앱 설정을 여는 하위 호환 경로를 유지하며 Android도 기존 일반 앱 설정 경로를 유지한다. 실패하면 수동 경로를 표시한다. 앱으로 돌아오면 권한 상태를 다시 확인한다. 알림 설정 직접 이동은 변경된 Swift 코드가 포함된 신규 iOS 빌드가 필요하다.
 - 내보내기: `buildMarkdown(sessions, exercises)` → `workout-YYYY-MM-DD.md`. iOS는 Cache에 파일을 만든 뒤 네이티브 Share sheet를 열고, 웹은 Blob으로 다운로드한다. 사람이 읽는 영문 보고서와 손실 없는 복원을 위한 `workout-backup:v1` JSON 메타데이터를 같은 파일에 넣는다.

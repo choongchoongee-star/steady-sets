@@ -12,6 +12,8 @@ import { getRestNotificationPermission, requestRestNotificationPermission } from
 import { openAppSettings } from '../lib/appSettings'
 import { otaUpdater } from '../lib/otaUpdate'
 
+const feedbackEmail = 'support@mamkkeot.com'
+
 function Field({ label, hint, children }) {
   return (
     <div className="mb-5">
@@ -289,6 +291,16 @@ export default function Settings() {
           web: t("Updates are available in the iPhone app."),
         }[updateStatus]}</p>}
         </>}
+      </div>
+
+      <div className="bg-zinc-900 rounded-2xl p-4 mb-4">
+        <h2 className="text-zinc-300 font-medium mb-1">{t("Feedback")}</h2>
+        <p className="text-zinc-400 text-sm">{t("Report a problem or suggest an improvement.")}</p>
+        <p className="select-text text-zinc-300 text-sm mt-2">{feedbackEmail}</p>
+        <a href={`mailto:${feedbackEmail}?subject=${encodeURIComponent(t("Steady Sets feedback"))}`}
+          className="mt-3 flex min-h-11 items-center justify-center rounded-xl bg-zinc-800 text-sm text-zinc-200 active:bg-zinc-700">
+          {t("Send feedback by email")}
+        </a>
       </div>
 
       <div className="bg-zinc-900 rounded-2xl p-4 mb-4">
