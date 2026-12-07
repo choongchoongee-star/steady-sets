@@ -4,6 +4,8 @@
 
 > 2026-12-07: 설정에 이메일로 의견을 보내는 경로를 추가했다.
 
+> 2026-12-07 배포: iOS runtime `ios-326d6b3c3dd1fbb3`에 피드백 업데이트 `93e2aa8c966f485b4617f3c4ed015f1a6db2316ebbee1e27bdb1cf74c4aebb1b`를 게시했다. 기존 앱은 저장소 이름 변경 전의 `/Workout/ota/`를 조회한다. 현재 프로젝트 Pages와 별도로 `choongchoongee-star/choongchoongee-star.github.io` 저장소 main의 `Workout/` 디렉터리에서 이 호환 경로를 제공한다. 이후 OTA는 두 위치의 해당 runtime에 새 ZIP과 latest.json을 함께 게시하고 기존 앱 주소에서 해시·서명을 검증한다. 개인정보처리방침 변경도 두 위치에 반영한다. Android 1.0.7(8)과 Google Play 정책 URL `https://choongchoongee-star.github.io/steady-sets/privacy/`를 기존 대상 국가 전체 100% 출시로 심사 제출했다.
+
 > 2026-11-26: 운동별 기록의 Android 뒤로 가기 수정이 포함된 1.0.6(7)을 Google Play 프로덕션 심사에 제출했다. 기존 대상 국가 전체에 100% 출시하며 승인 후 자동 게시한다.
 
 > **운동 목록 확장 배포 (2026-11-15):** 소스 20cbe51의 기본 운동 4종 추가를 기존 iOS runtime ios-326d6b3c3dd1fbb3에 OTA 게시했다. bundle 43a5626f28e49ff3a3092275353a100b78c0a98f20d9b373051802b731653439, ZIP 138506 bytes. GitHub Pages 실행 43677648564 성공 및 공개 manifest 일치·ZIP SHA-256·RSA 서명을 검증했다. Android 1.0.5(6)은 기존 업로드 키로 서명하여 프로덕션 전체 대상 국가·100% 출시를 심사 제출했다. Changes in review에서 해당 버전과 Start full rollout을 확인했으며 자동 사전 검사는 진행 중이다. Managed publishing off로 승인 후 자동 공개한다. 기존 Android 1.0.4(5)는 Active이며 콘솔의 마지막 게시일은 2026-11-13이다. 81개 단위 테스트·iOS 구성 검사·서명 빌드·APK/AAB 웹 자산 일치 검증 통과. 실기기 적용 및 신규 Android 심사 승인·공개는 별도 확인 사항이다.
